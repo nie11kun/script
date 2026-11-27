@@ -73,7 +73,6 @@ BACKUP=(
     "/opt/frp/frps.toml"
     "/usr/local/etc/v2ray"
     "/etc/sing-box"
-    "/root/singbox_client_info.txt"
 
     # --- 4. 下载与文件共享存储 ---
     "/opt/aria2/aria2.conf"
