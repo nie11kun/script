@@ -58,6 +58,11 @@ BACKUP=(
     "/etc/environment"
     "/etc/env_addon"
     "/etc/sudoers.d"
+    "/etc/sysctl.d"
+    "/etc/modules-load.d"
+    "/etc/systemd/journald.conf.d"
+    "/etc/fail2ban/jail.local"
+    "/etc/udev/rules.d/99-vmware-scsi-udev.rules"
 
     # --- 2. 定时任务与调度 (包含 root 运维与自动化定时任务) ---
     "/etc/crontab"
@@ -78,8 +83,8 @@ BACKUP=(
     "/home/script/HouseInfo/main.py"
     "/home/script/HouseInfo/image_cache.json"
     "/home/script/HouseInfo/requirements.txt"
-    "/home/marco/.openclaw/openclaw.json"
-    "/home/marco/.openclaw/workspace"
+    "/home/marco/.openclaw/workspace/auto_maintenance.py"
+    "/usr/local/bin/tailscale-keepalive.sh"
 
     # --- 5. 系统服务与自定义 Unit (包含 drop-in 与自建 systemd 服务) ---
     "/etc/systemd/system"
@@ -91,7 +96,6 @@ BACKUP=(
     "/etc/nginx"
 
     # --- 7. 代理与内网穿透服务 ---
-    "/usr/local/etc/v2ray"
     "/opt/frp/frpc.toml"
 
     # --- 8. 下载与文件共享存储 ---
@@ -197,6 +201,11 @@ mysql_backup() {
     if [ -z "${MYSQL_ROOT_PASSWORD}" ]; then
         log "MySQL root password not set, skipping MySQL backup."
         return
+    fi
+
+    if ! systemctl is-active --quiet mysql 2>/dev/null && ! systemctl is-active --quiet mariadb 2>/dev/null; then
+        log "MySQL/MariaDB service is not running, skipping MySQL backup."
+        return 0
     fi
 
     log "Starting MySQL dump..."

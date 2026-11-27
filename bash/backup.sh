@@ -72,16 +72,20 @@ BACKUP=(
     # --- 3. 代理与内网穿透服务 ---
     "/opt/frp/frps.toml"
     "/usr/local/etc/v2ray"
+    "/etc/sing-box"
+    "/root/singbox_client_info.txt"
 
     # --- 4. 下载与文件共享存储 ---
     "/opt/aria2/aria2.conf"
-    "/etc/vsftpd.conf"
 
     # --- 5. 系统核心配置与环境 ---
     "/etc/hostname"
     "/etc/crontab"
     "/etc/env_addon"
     "/etc/netplan/01-netcfg.yaml"
+    "/etc/sysctl.d"
+    "/etc/ufw"
+    "/etc/logrotate.d/custom-nginx-v2ray"
     "/root/.bashrc"
 
     # --- 6. 系统服务 Unit (Systemd) ---
